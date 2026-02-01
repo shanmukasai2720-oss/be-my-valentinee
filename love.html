@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 18px;
+  animation: float 7s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(110vh) scale(0.6);
+  }
+  to {
+    transform: translateY(-10vh) scale(1.2);
+  }
+}
+
+/* Card */
+.card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  padding: 45px 40px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  font-size: 2.6rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+/* Buttons */
+button {
+  padding: 14px 38px;
+  font-size: 1.1rem;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  margin: 12px;
+  transition: 0.3s ease;
+}
+
+.yes {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: white;
+  box-shadow: 0 0 25px rgba(255,75,43,0.7);
+}
+
+.yes:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 40px rgba(255,75,43,0.9);
+}
+
+.no {
+  background: white;
+  color: #ff416c;
+  position: absolute;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Love Screen */
+.love {
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #ff416c, #ff7eb3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.love h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Will you be my Valentine? 💖</h1>
+  <button class="yes" onclick="yesClicked()">Yes 💕</button>
+  <button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<audio loop id="music">
+  <source src="https://cdn.pixabay.com/audio/2023/02/14/audio_41b1e9c71a.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Start music after first tap (mobile friendly) */
+document.body.addEventListener('click', () => {
+  document.getElementById("music").play();
+}, { once: true });
+
+/* Floating hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 12 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}, 350);
+
+/* No button escape */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * 80 + "vw";
+  noBtn.style.top = Math.random() * 80 + "vh";
+});
+
+/* Yes click */
+function yesClicked() {
+  document.body.innerHTML = `
+    <div class="love">
+      <h1>
+        Yayyy! 😍💖<br><br>
+        You just made my heart so happy 💓<br><br>
+        Happy Valentine’s Day 🌹
+      </h1>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
